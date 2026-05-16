@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>771 경주 여행 대시보드</title>
+    <meta name="description" content="7명 남자 경주 1박2일 여행을 위한 일정, 지도, 예약, 예산, 체크리스트 대시보드." />
+    <link rel="preload" href="assets/fonts/Moneygraphy-Rounded.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/Moneygraphy-Pixel.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/images/gyeongju-hero.jpg" as="image" />
+    <link rel="prefetch" href="assets/images/donggung-wolji.jpg" as="image" />
+    <link rel="prefetch" href="assets/images/hwangnidan.jpg" as="image" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-shell">
+      <nav class="topbar" aria-label="대시보드 내비게이션">
+        <a class="brand" href="#top" aria-label="맨 위로 이동">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h16" /></svg>
+          </span>
+          <span>771 TRIP</span>
+        </a>
+        <div class="nav-pills">
+          <a href="#timeline">동선</a>
+          <a href="#places">장소</a>
+          <a href="#stays">숙소</a>
+          <a href="#checklist">체크</a>
+        </div>
+      </nav>
+
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">GYEONGJU GROUP TRIP</p>
+          <h1>771 경주 여행 대시보드</h1>
+          <p class="hero-lead">7명이 같이 움직여도 덜 꼬이게. 기차, 짐보관, 경주월드, 야경, 숙소, 맛집 링크를 한 화면에 모았습니다.</p>
+          <div class="hero-actions" id="quickLinks" aria-label="빠른 링크"></div>
+        </div>
+        <div class="hero-card" aria-label="여행 요약">
+          <img src="assets/images/gyeongju-hero.jpg" alt="경주 시내권 여행 풍경" />
+          <div class="hero-card-body">
+            <span class="status-dot"></span>
+            <p>2026.05.30 - 05.31</p>
+            <strong>렌트 없이 가능한 1박2일</strong>
+            <span>추천: 황리단길·시내권 독채 + DAY1 경주월드 + DAY2 도보 관광</span>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section class="summary-grid" aria-label="핵심 요약">
+        <article class="summary-card">
+          <span>인원</span>
+          <strong>7명</strong>
+          <p>택시는 4명/3명으로 2대 분할</p>
+        </article>
+        <article class="summary-card">
+          <span>예산</span>
+          <strong>30-38만</strong>
+          <p>균형형 추천 1인 기준</p>
+        </article>
+        <article class="summary-card">
+          <span>숙소</span>
+          <strong>시내 독채</strong>
+          <p>Day 2 도보 동선 최적</p>
+        </article>
+        <article class="summary-card">
+          <span>핵심</span>
+          <strong>욕심 금지</strong>
+          <p>불국사 추가하면 체력과 택시비 터짐</p>
+        </article>
+      </section>
+
+      <section class="panel" id="timeline">
+        <div class="section-head">
+          <p class="eyebrow">ROUTE BOARD</p>
+          <h2>바로 움직이는 시간표</h2>
+          <p>각 일정은 지도나 예약 링크로 바로 이동합니다. Day 1은 경주월드, Day 2는 도보 야경 루트로 고정.</p>
+        </div>
+        <div class="segmented" role="tablist" aria-label="일차 선택">
+          <button type="button" class="is-active" data-route-tab="day1">DAY 1</button>
+          <button type="button" data-route-tab="day2">DAY 2</button>
+        </div>
+        <div id="routeIntro" class="route-intro"></div>
+        <div id="routeList" class="route-list"></div>
+      </section>
+
+      <section class="panel" id="places">
+        <div class="section-head">
+          <p class="eyebrow">PHOTO SPOTS</p>
+          <h2>장소 카드와 후기 요약</h2>
+          <p>노션 자료의 판단을 바탕으로, 실제로 눌러볼 지도와 예약 링크를 붙였습니다.</p>
+        </div>
+        <div class="place-grid" id="placeGrid"></div>
+      </section>
+
+      <section class="panel split-panel" id="stays">
+        <div class="section-head">
+          <p class="eyebrow">STAY DECISION</p>
+          <h2>숙소는 시내권 독채가 1순위</h2>
+          <p>7명 여행은 숙소가 일정의 절반입니다. 같이 놀 수 있고, 짐보관과 복귀가 쉬운 쪽이 이깁니다.</p>
+        </div>
+        <div class="stay-list" id="stayList"></div>
+      </section>
+
+      <section class="panel" id="food">
+        <div class="section-head">
+          <p class="eyebrow">FOOD BACKUPS</p>
+          <h2>식당 대체안</h2>
+          <p>7명은 웨이팅과 예약 변수가 크니까 1순위만 믿으면 위험합니다.</p>
+        </div>
+        <div class="food-table" id="foodTable"></div>
+      </section>
+
+      <section class="panel money-panel" id="money">
+        <div class="section-head">
+          <p class="eyebrow">BUDGET MODE</p>
+          <h2>예산 모드</h2>
+          <p>무조건 싼 여행보다, 택시를 어디서 쓸지 정하는 게 핵심입니다.</p>
+        </div>
+        <div class="budget-grid" id="budgetGrid"></div>
+      </section>
+
+      <section class="panel checklist-panel" id="checklist">
+        <div class="section-head">
+          <p class="eyebrow">BEFORE GO</p>
+          <h2>출발 전 체크리스트</h2>
+          <p>체크 상태는 이 브라우저에 저장됩니다.</p>
+        </div>
+        <div class="checklist" id="checklistItems"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>자료 출처: Notion 여행 계획, 경주문화관광, 경주월드, 네이버지도 링크 모음.</p>
+      <a href="source-pack.md">소스팩 보기</a>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
